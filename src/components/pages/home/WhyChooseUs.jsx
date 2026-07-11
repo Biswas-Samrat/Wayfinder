@@ -87,6 +87,18 @@ export default function WhyChooseUs() {
           style={{ backgroundImage: "url('/All/Busness.jpg')" }}
         />
       </div>
+      {/* SECTION 3: CTA Banner */}
+      <Container>
+        <div className="bg-[#FFDE17] rounded-sm px-6 py-6 md:px-12 md:py-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+          <h2 className="text-xl md:text-2xl font-bold text-[#0B1F33] text-center md:text-left tracking-tight">
+            Looking for a First-Class Business Plan Consultant?
+          </h2>
+          <button className="whitespace-nowrap flex items-center gap-2 bg-[#0B1F33] text-white px-5 py-2.5 rounded text-sm font-medium hover:bg-[#0f2944] transition-colors group">
+            Contact us
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      </Container>
 
       {/* SECTION 2: The Wayfinder Process */}
       <div
@@ -151,18 +163,7 @@ export default function WhyChooseUs() {
         </Container>
       </div>
 
-      {/* SECTION 3: CTA Banner */}
-      <Container>
-        <div className="bg-[#FFDE17] rounded-sm px-6 py-6 md:px-12 md:py-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-          <h2 className="text-xl md:text-2xl font-bold text-[#0B1F33] text-center md:text-left tracking-tight">
-            Looking for a First-Class Business Plan Consultant?
-          </h2>
-          <button className="whitespace-nowrap flex items-center gap-2 bg-[#0B1F33] text-white px-5 py-2.5 rounded text-sm font-medium hover:bg-[#0f2944] transition-colors group">
-            Contact us
-            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      </Container>
+
     </section>
   );
 }

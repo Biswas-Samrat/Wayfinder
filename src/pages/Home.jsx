@@ -6,6 +6,7 @@ import WhyChooseUs from "../components/pages/home/WhyChooseUs";
 import LatestInsights from "../components/pages/home/LatestInsights";
 import TestimonialsPreview from "../components/pages/home/TestimonialsPreview";
 import CTA from "../components/pages/home/CTA";
+import FAQ from "../components/common/FAQ";
 
 function Home() {
   return (
@@ -24,6 +25,7 @@ function Home() {
       <WhyChooseUs />
       <LatestInsights />
       <TestimonialsPreview />
+      <FAQ className="bg-[#F8F3EA]/50" />
       <CTA />
     </>
   );

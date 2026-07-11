@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import PageHeader from "../../common/PageHeader";
 
 // Mock data matching the design provided
 const CASE_STUDIES = [
@@ -12,7 +11,7 @@ const CASE_STUDIES = [
     description:
       "Creating a cohesive brand identity and marketing strategy that reflects their values and connects with the right audience.",
     image:
-      "https://images.unsplash.com/photo-1541256996761-85df2ef31644?auto=format&fit=crop&w=800&q=80", // Elegant interior/branding vibe
+      "https://images.unsplash.com/photo-1544165118-ed65c4473a1b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bG90dXMlMjBmbG93ZXJ8ZW58MHx8MHx8fDA%3D", // Elegant interior/branding vibe
   },
   {
     id: 2,
@@ -83,17 +82,17 @@ export default function CaseStudiesSection() {
     activeFilter === "All Work"
       ? CASE_STUDIES
       : CASE_STUDIES.filter((project) =>
-          project.filterCategories.includes(activeFilter),
-        );
+        project.filterCategories.includes(activeFilter),
+      );
+
 
   return (
-    <section className="bg-[#FAF7F2] py-16 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-7xl mx-auto">
-        {/* Existing Hero Header component */}
-        <CaseStudiesHero />
-
+    <div className="bg-[#FAF7F2] font-sans">
+      <CaseStudiesHero />
+      
+      <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         {/* Filter Navigation Bar */}
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           {BUTTON_FILTERS.map((filter) => {
             const isActive = activeFilter === filter;
             return (
@@ -101,10 +100,9 @@ export default function CaseStudiesSection() {
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`px-5 py-2.5 text-sm font-medium rounded-md border transition-all duration-200 cursor-pointer
-                  ${
-                    isActive
-                      ? "bg-[#9A733E] text-white border-[#9A733E]"
-                      : "bg-[#FAF7F2] text-[#2D2A26] border-[#E6DFD5] hover:bg-[#EAE3D8]"
+                  ${isActive
+                    ? "bg-[#9A733E] text-white border-[#9A733E]"
+                    : "bg-[#FAF7F2] text-[#2D2A26] border-[#E6DFD5] hover:bg-[#EAE3D8]"
                   }`}
               >
                 {filter}
@@ -167,17 +165,92 @@ export default function CaseStudiesSection() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
-// Keeping your original helper component intact contextually
+// Redesigned hero component
 function CaseStudiesHero() {
   return (
-    <PageHeader
-      eyebrow="Case studies"
-      title="A flexible place for future client stories."
-      description="These cards are ready to be replaced with fully developed project highlights and outcomes."
-    />
+    <section className="relative overflow-hidden bg-[#020c18] border-b border-[#E3D8B8]/20 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-32 lg:pb-16">
+      {/* Background glow blobs */}
+      <div className="pointer-events-none absolute -top-40 right-0 h-[600px] w-[600px] rounded-full bg-[#B58A43]/5 blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-0 -left-32 h-[400px] w-[400px] rounded-full bg-[#051329]/70 blur-[100px]" />
+
+      {/* Subtle grid overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.025]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent, transparent 60px, #B58A43 60px, #B58A43 61px), repeating-linear-gradient(90deg, transparent, transparent 60px, #B58A43 60px, #B58A43 61px)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Eyebrow */}
+        <div className="mb-6 flex items-center gap-3">
+          <svg
+            className="h-5 w-5 text-[#B58A43]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
+            <path d="M15.5 8.5L13 13l-4.5 2.5L11 11z" />
+          </svg>
+          <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#B58A43]">
+            Case Studies
+          </span>
+          <div className="h-px w-20 bg-[#B58A43]/50" />
+        </div>
+
+        {/* Two-column layout: heading + stats */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-end">
+          {/* Left: Heading block */}
+          <div>
+            <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Real Results for{" "}
+              <span className="text-[#B58A43]">Real Businesses.</span>
+            </h1>
+
+            {/* Gold diamond divider */}
+            <div className="mt-7 flex max-w-sm items-center gap-2">
+              <div className="h-px flex-grow bg-gradient-to-r from-[#B58A43] to-transparent" />
+              <div className="h-2 w-2 rotate-45 border border-[#B58A43]" />
+              <div className="h-px flex-grow bg-gradient-to-l from-[#B58A43] to-transparent" />
+            </div>
+
+            <p className="mt-6 max-w-lg text-base leading-8 text-[#F5F1E8]/80 sm:text-lg">
+              A growing collection of client stories — from brand transformations
+              to marketing breakthroughs and digital launches. Each one a
+              testament to clear strategy and purposeful action.
+            </p>
+          </div>
+
+          {/* Right: Stat cards */}
+          <div className="grid grid-cols-3 gap-4 lg:justify-self-end lg:max-w-md w-full">
+            {[
+              { number: "40+", label: "Projects Delivered" },
+              { number: "8+", label: "Industries Served" },
+              { number: "98%", label: "Client Satisfaction" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center text-center rounded-xl border border-[#B58A43]/20 bg-[#B58A43]/6 px-3 py-5 backdrop-blur-sm"
+              >
+                <span className="font-serif text-3xl font-bold text-[#B58A43]">
+                  {stat.number}
+                </span>
+                <span className="mt-1.5 text-xs font-medium leading-snug text-[#F5F1E8]/70">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

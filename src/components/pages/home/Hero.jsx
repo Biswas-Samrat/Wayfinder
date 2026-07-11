@@ -49,8 +49,7 @@ import Container from "../../common/Container";
 export default function Hero() {
   return (
     <section
-      className="relative overflow-hidden border-b border-[#E3D8B8] bg-cover bg-center bg-no-repeat py-24 sm:py-32 lg:py-40"
-      style={{ backgroundImage: "url('/All/hero.png')" }}
+      className="relative overflow-hidden border-b border-[#E3D8B8] bg-cover bg-center bg-no-repeat py-24 sm:py-32 lg:py-40 bg-[url('/All/hero-mobile.png')] lg:bg-[url('/All/hero.png')]"
     >
       <div className="absolute inset-0 bg-black/20" />
 

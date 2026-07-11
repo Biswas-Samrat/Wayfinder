@@ -7,7 +7,7 @@ export default function ServicesHero() {
       {/* SECTION 1: HERO / MANAGING BUSINESS (Image 1) */}
       <section className="w-full grid grid-cols-1 md:grid-cols-2 min-h-[500px]">
         {/* Left Side: Blue Content Block */}
-        <div className="bg-[#1e3a8a] text-white flex flex-col justify-center px-8 py-16 md:px-16 lg:px-24">
+        <div className="bg-[#1e3a8a] text-white flex flex-col justify-center px-8 pt-28 pb-16 md:px-16 lg:px-24 md:py-16">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
             Helping you <br /> manage business
           </h1>

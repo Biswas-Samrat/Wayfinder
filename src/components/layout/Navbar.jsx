@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Container from "../common/Container";
@@ -15,19 +15,31 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
 
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
     handleScroll();
 
     window.addEventListener("scroll", handleScroll);
+    document.addEventListener("mousedown", handleClickOutside);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? "bg-[#08131F]/95 backdrop-blur-md shadow-lg"
@@ -75,7 +87,7 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden lg:block">
             <Link
-              to="/contact"
+              to="/book"
               className="flex items-center gap-3 rounded-lg border border-[#D9A441] px-6 py-3 text-[#D9A441] transition-all duration-300 hover:bg-[#D9A441] hover:text-[#08131F]"
             >
               <i className="fa-regular fa-compass text-lg"></i>
@@ -115,7 +127,7 @@ export default function Navbar() {
               ))}
 
               <Link
-                to="/contact"
+                to="/book"
                 onClick={() => setOpen(false)}
                 className="mt-4 flex items-center justify-center gap-3 rounded-lg border border-[#D9A441] py-3 text-[#D9A441]"
               >

@@ -9,6 +9,7 @@ import BlogDetails from "../pages/BlogDetails";
 import CaseStudies from "../pages/CaseStudies";
 import Testimonials from "../pages/Testimonials";
 import Contact from "../pages/Contact";
+import Book from "../pages/Book";
 import NotFound from "../pages/NotFound";
 
 const router = createBrowserRouter([
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: "case-studies", element: <CaseStudies /> },
       { path: "testimonials", element: <Testimonials /> },
       { path: "contact", element: <Contact /> },
+      { path: "book", element: <Book /> },
       { path: "*", element: <NotFound /> },
     ],
   },

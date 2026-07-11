@@ -1,7 +1,7 @@
 export default function AboutHero() {
   return (
     <section
-      className="relative min-h-[320px] md:min-h-[400px] lg:min-h-[440px] w-full flex items-center bg-cover bg-center bg-no-repeat overflow-hidden px-6 sm:px-12 lg:px-24 py-10 md:py-14"
+      className="relative min-h-[320px] md:min-h-[400px] lg:min-h-[440px] w-full flex items-center bg-cover bg-center bg-no-repeat overflow-hidden px-6 sm:px-12 lg:px-24 pt-28 pb-10 sm:py-12 md:py-14"
       style={{ backgroundImage: "url('/All/abaoutHero.png')" }}
     >
       {/* Subtle overlay to guarantee text readability on smaller screens */}
